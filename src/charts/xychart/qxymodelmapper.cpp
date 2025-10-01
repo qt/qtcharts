@@ -11,6 +11,12 @@
 QT_BEGIN_NAMESPACE
 
 /*!
+    \class QXYModelMapper
+    \inmodule QtCharts
+    \brief An abstract model mapper for line, spline, and scatter series.
+*/
+
+/*!
     Constructs a mapper object which is a child of \a parent.
 */
 QXYModelMapper::QXYModelMapper(QObject *parent)
