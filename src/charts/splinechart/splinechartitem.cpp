@@ -11,6 +11,11 @@
 
 QT_BEGIN_NAMESPACE
 
+/*!
+    \class SplineChartItem
+    \internal
+*/
+
 SplineChartItem::SplineChartItem(QSplineSeries *series, QGraphicsItem *item)
     : XYChart(series,item),
       m_series(series),
