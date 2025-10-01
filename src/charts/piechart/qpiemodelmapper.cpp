@@ -9,6 +9,12 @@
 
 QT_BEGIN_NAMESPACE
 
+/*!
+    \class QPieModelMapper
+    \inmodule QtCharts
+    \brief Abstract model mapper for a pie series.
+*/
+
 QPieModelMapper::QPieModelMapper(QObject *parent)
     : QObject(parent),
       d_ptr(new QPieModelMapperPrivate(this))
