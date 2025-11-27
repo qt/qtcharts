@@ -1,10 +1,10 @@
 dependencies:
   ../tqtc-qtbase:
-    ref: 3e8c1f2e456cef9e4a9f711e96caa11b2cd430b6
+    ref: 19b0ee059747121e4d145211346ddb54f28849a5
     required: true
   ../tqtc-qtdeclarative:
-    ref: f4d8f60985869e3b7e54e09e2e0a2b664d503b72
+    ref: dca4fe35e451eb27d0074c4c54202c3f48b7ac80
     required: false
   ../tqtc-qtmultimedia:
-    ref: 5efe7811a2896f0c10f5ea3eb35254804201ed68
+    ref: 75b006cf4b2df614b343d025597cddf4dcab39c3
     required: false
