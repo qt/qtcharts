@@ -45,6 +45,8 @@ private slots:
     void reverse();
     void labels();
     void dynamicTicks();
+    void tickInterval_data();
+    void tickInterval();
 
 private:
     void removeAxes();
@@ -494,6 +496,38 @@ void tst_QValueAxis::dynamicTicks()
     }
 
     QCOMPARE(observedStrings, expectedList);
+}
+
+void tst_QValueAxis::tickInterval_data()
+{
+    QTest::addColumn<qreal>("interval");
+    QTest::addColumn<qreal>("expected");
+    QTest::addColumn<int>("signalCount");
+    QTest::newRow("positive") << qreal(25.0) << qreal(25.0) << 1;
+    QTest::newRow("same") << qreal(50.0) << qreal(50.0) << 0;
+    QTest::newRow("zero") << qreal(0.0) << qreal(50.0) << 0;
+    QTest::newRow("negative") << qreal(-10.0) << qreal(50.0) << 0;
+    QTest::newRow("nan") << qQNaN() << qreal(50.0) << 0;
+}
+
+void tst_QValueAxis::tickInterval()
+{
+    QFETCH(qreal, interval);
+    QFETCH(qreal, expected);
+    QFETCH(int, signalCount);
+
+    m_valuesaxis->setRange(-111.0, 111.0);
+    m_valuesaxis->setTickType(QValueAxis::TicksDynamic);
+    m_valuesaxis->setTickInterval(50.0);
+
+    QSignalSpy spy(m_valuesaxis, &QValueAxis::tickIntervalChanged);
+    m_valuesaxis->setTickInterval(interval);
+
+    QCOMPARE(m_valuesaxis->tickInterval(), expected);
+    QCOMPARE(spy.size(), signalCount);
+
+    m_view->show();
+    QVERIFY(QTest::qWaitForWindowExposed(m_view));
 }
 
 QTEST_MAIN(tst_QValueAxis)

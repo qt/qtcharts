@@ -127,11 +127,17 @@ QT_BEGIN_NAMESPACE
   \property QValueAxis::tickInterval
   \since 5.12
   \brief The interval between dynamically placed tick marks and labels.
+
+  The interval must be greater than zero. Values that are zero, negative,
+  or not a number are ignored.
 */
 /*!
   \qmlproperty real ValueAxis::tickInterval
   \since QtCharts 2.3
   The interval between dynamically placed tick marks and labels.
+
+  The interval must be greater than zero. Values that are zero, negative,
+  or not a number are ignored.
 */
 
 /*!
@@ -322,7 +328,7 @@ int QValueAxis::minorTickCount() const
 void QValueAxis::setTickInterval(qreal interval)
 {
     Q_D(QValueAxis);
-    if (d->m_tickInterval != interval) {
+    if (interval > 0 && d->m_tickInterval != interval) {
         d->m_tickInterval = interval;
         emit tickIntervalChanged(interval);
     }
