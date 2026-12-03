@@ -38,7 +38,7 @@ public:
     int remove(const int index, const int count);
     void clear();
 
-    void setValue(const int index, const qreal value);
+    bool setValue(const int index, const qreal value);
 
     qreal value(const int index);
 
