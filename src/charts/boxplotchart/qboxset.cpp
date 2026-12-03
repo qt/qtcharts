@@ -184,8 +184,8 @@ QBoxSet &QBoxSet::operator << (const qreal &value)
 */
 void QBoxSet::setValue(const int index, const qreal value)
 {
-    d_ptr->setValue(index, value);
-    emit valueChanged(index);
+    if (d_ptr->setValue(index, value))
+        emit valueChanged(index);
 }
 
 /*!
@@ -323,12 +323,13 @@ void QBoxSetPrivate::clear()
     emit restructuredBox();
 }
 
-void QBoxSetPrivate::setValue(const int index, const qreal value)
+bool QBoxSetPrivate::setValue(const int index, const qreal value)
 {
-    if (index < m_valuesCount) {
-        m_values[index] = value;
-        emit updatedLayout();
-    }
+    if (index < 0 || index >= m_valuesCount)
+        return false;
+    m_values[index] = value;
+    emit updatedLayout();
+    return true;
 }
 
 qreal QBoxSetPrivate::value(const int index)
