@@ -45,12 +45,12 @@ qhp.QtCharts.subprojects.classes.sortPages  = true
 
 qhp.QtCharts.subprojects.types.title      = QML Types
 qhp.QtCharts.subprojects.types.indexTitle = Qt Charts QML Types
-qhp.QtCharts.subprojects.types.selectors  = qmlclass
+qhp.QtCharts.subprojects.types.selectors  = qmltype
 qhp.QtCharts.subprojects.types.sortPages  = true
 
 qhp.QtCharts.subprojects.examples.title      = Examples
 qhp.QtCharts.subprojects.examples.indexTitle = Qt Charts Examples
-qhp.QtCharts.subprojects.examples.selectors  = fake:example
+qhp.QtCharts.subprojects.examples.selectors  = example group:charts_widget_gallery_example group:charts_qml_gallery_example
 qhp.QtCharts.subprojects.examples.sortPages  = true
 
 navigation.landingpage = Qt Charts
