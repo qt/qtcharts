@@ -26,11 +26,11 @@ set_target_properties(audio PROPERTIES
     MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/apple/Info.cmake.plist"
 )
 
-target_link_libraries(audio PUBLIC
-    Qt::Charts
-    Qt::Core
-    Qt::Gui
-    Qt::Multimedia
+target_link_libraries(audio PRIVATE
+    Qt6::Charts
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Multimedia
 )
 
 install(TARGETS audio

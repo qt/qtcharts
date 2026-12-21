@@ -24,10 +24,10 @@ set_target_properties(openglseries PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(openglseries PUBLIC
-    Qt::Charts
-    Qt::Core
-    Qt::Gui
+target_link_libraries(openglseries PRIVATE
+    Qt6::Charts
+    Qt6::Core
+    Qt6::Gui
 )
 
 install(TARGETS openglseries

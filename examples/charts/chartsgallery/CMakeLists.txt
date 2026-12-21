@@ -82,10 +82,10 @@ set_target_properties(chartsgallery PROPERTIES
 )
 
 target_link_libraries(chartsgallery PRIVATE
-    Qt::Charts
-    Qt::Core
-    Qt::Gui
-    Qt::Widgets
+    Qt6::Charts
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Widgets
 )
 
 set_source_files_properties("data/boxplot_a.txt"
@@ -121,7 +121,7 @@ set(chartsgallery_resource_files
     "data/green_triangle.png"
 )
 
-qt6_add_resources(chartsgallery "chartsgallery"
+qt_add_resources(chartsgallery "chartsgallery"
     PREFIX
         "/"
     FILES

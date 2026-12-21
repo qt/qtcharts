@@ -23,12 +23,12 @@ set_target_properties(qmlchartsgallery PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(qmlchartsgallery PUBLIC
-    Qt::Charts
-    Qt::Core
-    Qt::Gui
-    Qt::Qml
-    Qt::Quick
+target_link_libraries(qmlchartsgallery PRIVATE
+    Qt6::Charts
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Qml
+    Qt6::Quick
 )
 
 # Resources:
@@ -65,7 +65,7 @@ set(resources_resource_files
     "qml/f1legends/SpeedsList.qml"
 )
 
-qt6_add_resources(qmlchartsgallery "qmlchartsgallery"
+qt_add_resources(qmlchartsgallery "qmlchartsgallery"
     PREFIX
         "/"
     FILES
