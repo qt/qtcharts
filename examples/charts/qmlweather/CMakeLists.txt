@@ -23,12 +23,12 @@ set_target_properties(qmlweather PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(qmlweather PUBLIC
-    Qt::Charts
-    Qt::Core
-    Qt::Gui
-    Qt::Qml
-    Qt::Quick
+target_link_libraries(qmlweather PRIVATE
+    Qt6::Charts
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Qml
+    Qt6::Quick
 )
 
 # Resources:
@@ -36,7 +36,7 @@ set(resources_resource_files
     "qml/qmlweather/main.qml"
 )
 
-qt6_add_resources(qmlweather "resources"
+qt_add_resources(qmlweather "resources"
     PREFIX
         "/"
     FILES
