@@ -24,12 +24,12 @@ set_target_properties(qmloscilloscope PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(qmloscilloscope PUBLIC
-    Qt::Charts
-    Qt::Core
-    Qt::Gui
-    Qt::Qml
-    Qt::Quick
+target_link_libraries(qmloscilloscope PRIVATE
+    Qt6::Charts
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Qml
+    Qt6::Quick
 )
 
 # Resources:
@@ -40,7 +40,7 @@ set(resources_resource_files
     "qml/qmloscilloscope/main.qml"
 )
 
-qt6_add_resources(qmloscilloscope "resources"
+qt_add_resources(qmloscilloscope "resources"
     PREFIX
         "/"
     FILES

@@ -25,10 +25,10 @@ set_target_properties(zoomlinechart PROPERTIES
     MACOSX_BUNDLE TRUE
 )
 
-target_link_libraries(zoomlinechart PUBLIC
-    Qt::Charts
-    Qt::Core
-    Qt::Gui
+target_link_libraries(zoomlinechart PRIVATE
+    Qt6::Charts
+    Qt6::Core
+    Qt6::Gui
 )
 
 install(TARGETS zoomlinechart
